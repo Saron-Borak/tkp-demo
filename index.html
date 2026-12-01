@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keychron Q1 Max in 3D | TKP</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="description" content="Build a Keychron Q1 Max in 3D: case colour, plate, switches, keycaps and legends.">
+  <script type="module" crossorigin src="./assets/index-Ddb04uUe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ODxPAXXO.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="TKP home">TKP</a>
+  <div class="model">
+    <h1>Keychron Q1 Max</h1>
+    <p>75% ANSI with knob, gasket mount</p>
+  </div>
+  <button class="share" id="share" type="button">Copy link to this build</button>
+</header>
+
+<main class="layout">
+  <section class="stage" id="stage" aria-label="3D keyboard">
+    <canvas id="view" tabindex="0" aria-label="3D view of your Keychron Q1 Max. Click it, then type to press its keys."></canvas>
+    <div class="readout" id="readout" aria-hidden="true"><span class="rk" id="rk"></span><span class="rt" id="rt"></span></div>
+    <div class="loading" id="loading" role="status"><div class="meter"><span id="meter"></span></div><p id="loadtext">Loading the keyboard</p></div>
+    <div class="dock">
+      <label class="explode"><span>Exploded view</span><input type="range" id="explode" min="0" max="100" value="0" aria-valuetext="Assembled"></label>
+      <div class="tools">
+        <button type="button" id="foams" aria-pressed="true">Foams</button>
+        <button type="button" id="spin" aria-pressed="false">Turntable</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+    <p class="hint" id="hint">Drag to turn, scroll to zoom. Click the board and type to press its keys.</p>
+  </section>
+
+  <aside class="sheet" aria-label="Your build">
+    <section class="group" id="g-case">
+      <h2>Case</h2>
+      <p class="sub">CNC aluminium, top and bottom case with the knob.</p>
+      <div class="chips round" id="o-colourway" role="radiogroup" aria-label="Case colour"></div>
+    </section>
+    <section class="group" id="g-plate">
+      <h2>Plate</h2>
+      <p class="sub">Polycarbonate comes stock. The others are options to compare.</p>
+      <div class="list" id="o-plate" role="radiogroup" aria-label="Plate"></div>
+    </section>
+    <section class="group" id="g-switches">
+      <h2>Switches</h2>
+      <p class="sub">Gateron Jupiter, hot-swappable.</p>
+      <div class="list" id="o-switches" role="radiogroup" aria-label="Switches"></div>
+    </section>
+    <section class="group" id="g-keycaps">
+      <h2>Keycaps</h2>
+      <div class="seg" id="o-keyset" role="radiogroup" aria-label="Keycap profile">
+        <button type="button" role="radio" data-set="cherry" aria-checked="true">Cherry profile</button>
+        <button type="button" role="radio" data-set="ksa" aria-checked="false">KSA, stock</button>
+      </div>
+      <div class="chips stripe" id="o-keycaps" role="radiogroup" aria-label="Keycap colours"></div>
+      <label class="switch"><input type="checkbox" id="legends"><span>Show legends</span></label>
+    </section>
+    <section class="group summary">
+      <h2>Your build</h2>
+      <dl id="summary"></dl>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

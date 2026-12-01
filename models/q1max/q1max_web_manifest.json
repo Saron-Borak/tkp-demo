@@ -1,0 +1,501 @@
+{
+ "keyboard": "Keychron Q1 Max (ANSI, knob)",
+ "frame": "glTF Y-up, metres. Every Q1 Max file shares the root node 'Q1Max_ANSI_Root' (typing tilt, feet on y = 0), so part files can be loaded side by side and line up with the whole-board file.",
+ "load_either": "the whole-board file, or any set of the part files (identical nodes, transforms and meshes)",
+ "keycap_sets": {
+  "Cherry (TKP set, in the whole-board file)": "q1max_keycaps.glb",
+  "KSA (Keychron stock)": "q1max_keycaps_ksa.glb - load it instead of q1max_keycaps.glb, with the part files"
+ },
+ "draco": "*_draco.glb need three.js DRACOLoader (decoder from three/examples/jsm/libs/draco/); plain .glb need nothing",
+ "option_groups": {
+  "Colourway": {
+   "variants": [
+    "Colourway: Carbon Black",
+    "Colourway: Shell White",
+    "Colourway: Purple"
+   ],
+   "default": "Colourway: Carbon Black"
+  },
+  "Plate": {
+   "variants": [
+    "Plate: PC Black (stock)",
+    "Plate: PC Frosted",
+    "Plate: PC Clear",
+    "Plate: Aluminium",
+    "Plate: Brass",
+    "Plate: FR4 Black",
+    "Plate: POM White",
+    "Plate: POM Black",
+    "Plate: Carbon Fibre"
+   ],
+   "default": "Plate: PC Black (stock)"
+  },
+  "Switches": {
+   "variants": [
+    "Switches: Jupiter Red",
+    "Switches: Jupiter Brown",
+    "Switches: Jupiter Banana"
+   ],
+   "default": "Switches: Jupiter Red"
+  },
+  "Keycaps": {
+   "variants": [
+    "Keycaps: Carbon Black (stock)",
+    "Keycaps: Shell White (stock)",
+    "Keycaps: Purple (stock)"
+   ],
+   "default": "Keycaps: Carbon Black (stock)"
+  }
+ },
+ "variant_rule": "Apply a variant only to the primitives it maps; leave other primitives unchanged, so the groups stay independent. Defaults = each group's first variant (the glTF default materials).",
+ "visibility_tiers": {
+  "outside": "seen on the assembled board",
+  "keycaps_off": "seen once the keycaps are off (including through the clear switch housings)",
+  "inside": "only in exploded or cut views"
+ },
+ "assembled_view_tip": "With keycaps on and not exploded, hide 'inside' meshes and the parts listed in hide_under_keycaps, and give the clear switch housings a plain transparent material: three.js then skips its transmission pass.",
+ "hide_under_keycaps": [
+  "switch_bottom_housing",
+  "switch_spring",
+  "switch_contacts",
+  "stab_housing",
+  "stab_stem",
+  "stab_wire",
+  "pcb",
+  "led",
+  "reset_button",
+  "pcb_logo_pad",
+  "foam_sound_absorbing",
+  "foam_ixpe",
+  "film_pet"
+ ],
+ "explode_layers": [
+  {
+   "empty": "Q1Max_Layer_BottomCase",
+   "layer": 0,
+   "suggested_offset_mm": 0.0
+  },
+  {
+   "empty": "Q1Max_Layer_BottomCasePET",
+   "layer": 1,
+   "suggested_offset_mm": 23.0
+  },
+  {
+   "empty": "Q1Max_Layer_BottomCaseFoam",
+   "layer": 2,
+   "suggested_offset_mm": 38.0
+  },
+  {
+   "empty": "Q1Max_Layer_LatexPad",
+   "layer": 3,
+   "suggested_offset_mm": 52.4
+  },
+  {
+   "empty": "Q1Max_Layer_PCB",
+   "layer": 4,
+   "suggested_offset_mm": 77.0
+  },
+  {
+   "empty": "Q1Max_Layer_PETFilm",
+   "layer": 5,
+   "suggested_offset_mm": 97.0
+  },
+  {
+   "empty": "Q1Max_Layer_IXPE",
+   "layer": 6,
+   "suggested_offset_mm": 112.0
+  },
+  {
+   "empty": "Q1Max_Layer_SoundFoam",
+   "layer": 7,
+   "suggested_offset_mm": 127.0
+  },
+  {
+   "empty": "Q1Max_Layer_Plate",
+   "layer": 8,
+   "suggested_offset_mm": 148.4
+  },
+  {
+   "empty": "Q1Max_Layer_Switches",
+   "layer": 9,
+   "suggested_offset_mm": 182.2
+  },
+  {
+   "empty": "Q1Max_Layer_TopCase",
+   "layer": 10,
+   "suggested_offset_mm": 221.0
+  },
+  {
+   "empty": "Q1Max_Layer_KeycapsKnob",
+   "layer": 11,
+   "suggested_offset_mm": 237.0
+  }
+ ],
+ "explode_rule": "Move each layer empty up (keyboard frame +Z, glTF +Y) by suggested_offset_mm x t, t from 0 (assembled) to 1 (exploded); every layer then clears the ones below it by 15 mm.",
+ "animation": {
+  "keycap": "Q1Max_Keycap_<Key>: location.z = rest_z_mm - travel (rest 6.086 mm above the plate)",
+  "switch_travel_mm": {
+   "Red": 4.0,
+   "Brown": 4.0,
+   "Banana": 3.4
+  },
+  "switch_stem": "Q1Max_Switch_<Key>_Stem: location.z -= travel",
+  "stabilizer": "Q1Max_Stab_<name>_Stem_L/R: location.z = stem_lift_rest_mm - travel; Wire: rotation.x = asin((stem_lift_rest_mm - travel) / wire_arm_mm)",
+  "knob": "Q1Max_Knob: turn = rotation about its local up axis; press = 0.5 mm down (estimate)"
+ },
+ "environment": "Needs scene.environment (a studio map with softboxes) and a solid background for the clear switch housings; see exports/preview/jupiter_switch.",
+ "files": [
+  {
+   "file": "q1max_ANSI_master.glb",
+   "bytes": 12244500,
+   "draco_file": "q1max_ANSI_master_draco.glb",
+   "draco_bytes": 1852804,
+   "nodes": 839,
+   "mesh_nodes": 740,
+   "draw_primitives": 742,
+   "triangles_drawn": 917288,
+   "triangles_unique": 304510,
+   "materials": 52,
+   "variants": [
+    "Colourway: Carbon Black",
+    "Colourway: Shell White",
+    "Colourway: Purple",
+    "Keycaps: Carbon Black (stock)",
+    "Keycaps: Shell White (stock)",
+    "Keycaps: Purple (stock)",
+    "Plate: PC Black (stock)",
+    "Plate: PC Frosted",
+    "Plate: PC Clear",
+    "Plate: Aluminium",
+    "Plate: Brass",
+    "Plate: FR4 Black",
+    "Plate: POM White",
+    "Plate: POM Black",
+    "Plate: Carbon Fibre",
+    "Switches: Jupiter Red",
+    "Switches: Jupiter Brown",
+    "Switches: Jupiter Banana"
+   ],
+   "visibility_tiers": {
+    "inside": {
+     "mesh_nodes": 126,
+     "triangles": 45366
+    },
+    "outside": {
+     "mesh_nodes": 101,
+     "triangles": 278492
+    },
+    "keycaps_off": {
+     "mesh_nodes": 513,
+     "triangles": 593430
+    }
+   },
+   "contents": "Whole board: everything below in one file, under explode-layer empties"
+  },
+  {
+   "file": "q1max_case.glb",
+   "bytes": 1295060,
+   "draco_file": "q1max_case_draco.glb",
+   "draco_bytes": 188612,
+   "nodes": 17,
+   "mesh_nodes": 16,
+   "draw_primitives": 16,
+   "triangles_drawn": 44450,
+   "triangles_unique": 33592,
+   "materials": 6,
+   "variants": [
+    "Colourway: Carbon Black",
+    "Colourway: Shell White",
+    "Colourway: Purple"
+   ],
+   "visibility_tiers": {
+    "outside": {
+     "mesh_nodes": 16,
+     "triangles": 44450
+    }
+   },
+   "contents": "Top case, bottom case, knob surround, antenna window, feet, case screws"
+  },
+  {
+   "file": "q1max_plate.glb",
+   "bytes": 1039864,
+   "draco_file": "q1max_plate_draco.glb",
+   "draco_bytes": 159484,
+   "nodes": 28,
+   "mesh_nodes": 27,
+   "draw_primitives": 27,
+   "triangles_drawn": 26504,
+   "triangles_unique": 24166,
+   "materials": 12,
+   "variants": [
+    "Plate: PC Black (stock)",
+    "Plate: PC Frosted",
+    "Plate: PC Clear",
+    "Plate: Aluminium",
+    "Plate: Brass",
+    "Plate: FR4 Black",
+    "Plate: POM White",
+    "Plate: POM Black",
+    "Plate: Carbon Fibre"
+   ],
+   "visibility_tiers": {
+    "inside": {
+     "mesh_nodes": 26,
+     "triangles": 2888
+    },
+    "keycaps_off": {
+     "mesh_nodes": 1,
+     "triangles": 23616
+    }
+   },
+   "contents": "Plate (9 materials), gaskets, case pads, plate standoffs"
+  },
+  {
+   "file": "q1max_switches.glb",
+   "bytes": 266976,
+   "draco_file": "q1max_switches_draco.glb",
+   "draco_bytes": 124880,
+   "nodes": 487,
+   "mesh_nodes": 405,
+   "draw_primitives": 405,
+   "triangles_drawn": 402894,
+   "triangles_unique": 4974,
+   "materials": 7,
+   "variants": [
+    "Switches: Jupiter Red",
+    "Switches: Jupiter Brown",
+    "Switches: Jupiter Banana"
+   ],
+   "visibility_tiers": {
+    "keycaps_off": {
+     "mesh_nodes": 405,
+     "triangles": 402894
+    }
+   },
+   "contents": "81 Gateron Jupiter switches (5 parts each, 5 shared meshes)"
+  },
+  {
+   "file": "q1max_stabs.glb",
+   "bytes": 287484,
+   "draco_file": "q1max_stabs_draco.glb",
+   "draco_bytes": 68712,
+   "nodes": 33,
+   "mesh_nodes": 28,
+   "draw_primitives": 28,
+   "triangles_drawn": 41520,
+   "triangles_unique": 8796,
+   "materials": 4,
+   "variants": [],
+   "visibility_tiers": {
+    "keycaps_off": {
+     "mesh_nodes": 20,
+     "triangles": 39296
+    },
+    "inside": {
+     "mesh_nodes": 8,
+     "triangles": 2224
+    }
+   },
+   "contents": "Stabilizers: 2u Backspace, 2.25u Enter, 2.25u Left Shift, 6.25u Space"
+  },
+  {
+   "file": "q1max_knob.glb",
+   "bytes": 192072,
+   "draco_file": "q1max_knob_draco.glb",
+   "draco_bytes": 39964,
+   "nodes": 5,
+   "mesh_nodes": 3,
+   "draw_primitives": 3,
+   "triangles_drawn": 5572,
+   "triangles_unique": 5572,
+   "materials": 5,
+   "variants": [
+    "Colourway: Carbon Black",
+    "Colourway: Shell White",
+    "Colourway: Purple"
+   ],
+   "visibility_tiers": {
+    "inside": {
+     "mesh_nodes": 2,
+     "triangles": 942
+    },
+    "outside": {
+     "mesh_nodes": 1,
+     "triangles": 4630
+    }
+   },
+   "contents": "Knob cap and core, rotary encoder"
+  },
+  {
+   "file": "q1max_pcb.glb",
+   "bytes": 2534920,
+   "draco_file": "q1max_pcb_draco.glb",
+   "draco_bytes": 406004,
+   "nodes": 175,
+   "mesh_nodes": 174,
+   "draw_primitives": 176,
+   "triangles_drawn": 70536,
+   "triangles_unique": 58376,
+   "materials": 7,
+   "variants": [],
+   "visibility_tiers": {
+    "inside": {
+     "mesh_nodes": 87,
+     "triangles": 19232
+    },
+    "keycaps_off": {
+     "mesh_nodes": 84,
+     "triangles": 43212
+    },
+    "outside": {
+     "mesh_nodes": 3,
+     "triangles": 8092
+    }
+   },
+   "contents": "PCB with hot-swap sockets and LEDs, reset button, USB-C board and connector, toggles, battery"
+  },
+  {
+   "file": "q1max_foams.glb",
+   "bytes": 4538488,
+   "draco_file": "q1max_foams_draco.glb",
+   "draco_bytes": 425752,
+   "nodes": 7,
+   "mesh_nodes": 6,
+   "draw_primitives": 6,
+   "triangles_drawn": 104492,
+   "triangles_unique": 104492,
+   "materials": 5,
+   "variants": [],
+   "visibility_tiers": {
+    "inside": {
+     "mesh_nodes": 3,
+     "triangles": 20080
+    },
+    "keycaps_off": {
+     "mesh_nodes": 3,
+     "triangles": 84412
+    }
+   },
+   "contents": "Keychron's six foam and film layers: sound absorbing foam, IXPE pad, PET film, latex bottom pad, bottom case foam, bottom case PET film"
+  },
+  {
+   "file": "q1max_keycaps.glb",
+   "bytes": 2086584,
+   "draco_file": "q1max_keycaps_draco.glb",
+   "draco_bytes": 437440,
+   "nodes": 82,
+   "mesh_nodes": 81,
+   "draw_primitives": 81,
+   "triangles_drawn": 221320,
+   "triangles_unique": 64542,
+   "materials": 9,
+   "variants": [
+    "Keycaps: Carbon Black (stock)",
+    "Keycaps: Shell White (stock)",
+    "Keycaps: Purple (stock)"
+   ],
+   "visibility_tiers": {
+    "outside": {
+     "mesh_nodes": 81,
+     "triangles": 221320
+    }
+   },
+   "contents": "81 Cherry-profile keycaps on the switches (13 shared meshes) - TKP's Cherry set"
+  },
+  {
+   "file": "q1max_keycaps_ksa.glb",
+   "bytes": 2658444,
+   "draco_file": "q1max_keycaps_ksa_draco.glb",
+   "draco_bytes": 654968,
+   "nodes": 82,
+   "mesh_nodes": 81,
+   "draw_primitives": 81,
+   "triangles_drawn": 350904,
+   "triangles_unique": 91566,
+   "materials": 9,
+   "variants": [
+    "Keycaps: Carbon Black (stock)",
+    "Keycaps: Shell White (stock)",
+    "Keycaps: Purple (stock)"
+   ],
+   "visibility_tiers": {
+    "outside": {
+     "mesh_nodes": 81,
+     "triangles": 350904
+    }
+   },
+   "contents": "81 KSA keycaps on the switches - Keychron's stock set, colours as 'Keycaps: \u2026' variants"
+  },
+  {
+   "file": "jupiter_switch.glb",
+   "bytes": 181628,
+   "draco_file": "jupiter_switch_draco.glb",
+   "draco_bytes": 39528,
+   "nodes": 5,
+   "mesh_nodes": 5,
+   "draw_primitives": 5,
+   "triangles_drawn": 4974,
+   "triangles_unique": 4974,
+   "materials": 7,
+   "variants": [
+    "Switches: Jupiter Red",
+    "Switches: Jupiter Brown",
+    "Switches: Jupiter Banana"
+   ],
+   "visibility_tiers": {
+    "keycaps_off": {
+     "mesh_nodes": 5,
+     "triangles": 4974
+    }
+   },
+   "contents": "One Gateron Jupiter switch on its own (switch frame), for close-up views"
+  },
+  {
+   "file": "keycaps_cherry_keychron_kit.glb",
+   "bytes": 2135852,
+   "draco_file": "keycaps_cherry_keychron_kit_draco.glb",
+   "draco_bytes": 312108,
+   "nodes": 16,
+   "mesh_nodes": 16,
+   "draw_primitives": 16,
+   "triangles_drawn": 68410,
+   "triangles_unique": 68410,
+   "materials": 1,
+   "variants": [],
+   "visibility_tiers": {
+    "outside": {
+     "mesh_nodes": 16,
+     "triangles": 68410
+    }
+   },
+   "contents": "The 16 Cherry keycap sizes laid out side by side (not placed)"
+  }
+ ],
+ "measured_three_js": {
+  "date": "2026-12-01",
+  "three": "r169, Chrome headless (SwiftShader, software GL): counts are exact, timings are not",
+  "camera": "default three-quarter view of the whole board",
+  "all_parts_visible": {
+   "draw_calls": 1484,
+   "triangles": 1834576,
+   "note": "includes three.js's transmission pass, which redraws the opaque scene for the 81 clear switch housings"
+  },
+  "assembled_culled": {
+   "draw_calls": 528,
+   "triangles": 923356,
+   "note": "inside + hide_under_keycaps hidden"
+  },
+  "assembled_culled_plain_clear_material": {
+   "draw_calls": 264,
+   "triangles": 461678,
+   "note": "same, clear housings on a plain transparent material: no transmission pass"
+  },
+  "draco_load_ms": {
+   "eight part files": 1019,
+   "of which first file incl. decoder start-up": 757,
+   "whole-board file, decoder warm": 171
+  },
+  "parts_vs_whole_board_after_draco": "742 meshes compared, 0 missing, 0.0000 mm worst centre difference",
+  "group_variant_test": "'Colourway: Shell White' changed 4 meshes (top case, bottom case, knob surround, knob cap); 'Keycaps: Shell White (stock)' changed the 81 keycaps; plate and switches unchanged"
+ }
+}
